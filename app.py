@@ -2,7 +2,7 @@ import os
 from flask import Flask, jsonify
 
 app = Flask(__name__)
-VERSION = "0.2.0"
+VERSION = "0.3.0"
 SHOW_FLOOR = os.getenv("FEATURE_SEAT_FLOOR", "off") == "on"
 SEATS = [
     {"id": "A1", "floor": 1, "available": True},
@@ -12,7 +12,7 @@ SEATS = [
 
 @app.get("/health")
 def health():
-    return jsonify(status="ok", version=VERSION)
+    return jsonify(status="fail", version=VERSION)
 
 @app.get("/seats")
 def seats():
