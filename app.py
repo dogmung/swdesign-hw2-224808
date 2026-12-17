@@ -1,7 +1,9 @@
+import os
 from flask import Flask, jsonify
 
 app = Flask(__name__)
-VERSION = "0.1.0"
+VERSION = "0.2.0"
+SHOW_FLOOR = os.getenv("FEATURE_SEAT_FLOOR", "off") == "on"
 SEATS = [
     {"id": "A1", "floor": 1, "available": True},
     {"id": "A2", "floor": 1, "available": False},
@@ -17,7 +19,10 @@ def seats():
     result = []
     for s in SEATS:
         if s["available"]:
-            result.append({"id": s["id"]})
+            seat = {"id": s["id"]}
+            if SHOW_FLOOR:
+                seat["floor"] = s["floor"]
+            result.append(seat)
     return jsonify(seats=result)
 
 if __name__ == "__main__":
